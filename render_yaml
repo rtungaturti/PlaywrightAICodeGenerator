@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: ai-web-automation
+    env: python
+    region: oregon
+    plan: free
+    buildCommand: "./build.sh"
+    startCommand: "python web_automation_ai_nicegui.py"
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.0
+      - key: GROQ_API_KEY
+        sync: false
+      - key: PLAYWRIGHT_BROWSERS_PATH
+        value: /opt/render/project/.cache/ms-playwright
+    disk:
+      name: playwright-cache
+      mountPath: /opt/render/project/.cache
+      sizeGB: 2

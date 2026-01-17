@@ -748,9 +748,14 @@ async def main_page():
 
 # Run the application
 if __name__ in {"__main__", "__mp_main__"}:
+    # Get port from environment variable (Render.com uses PORT env var)
+    import os
+    port = int(os.getenv('PORT', 8080))
+    
     ui.run(
         title='AI Website Automation System',
-        port=8080,
+        port=port,
+        host='0.0.0.0',  # Required for Render.com
         reload=False,
-        show=True
+        show=False  # Don't auto-open browser on server
     )
